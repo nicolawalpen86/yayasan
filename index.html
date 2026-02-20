@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yayasan Mudra Swari Saraswati</title>
+  <style>
+    @font-face {
+      font-family: 'Barlow';
+      src: url('fonts/barlow/Barlow-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Barlow';
+      src: url('fonts/barlow/Barlow-SemiBold.ttf') format('truetype');
+      font-weight: 600; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Barlow';
+      src: url('fonts/barlow/Barlow-Bold.ttf') format('truetype');
+      font-weight: 700; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('fonts/inter/Inter-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('fonts/inter/Inter-Medium.ttf') format('truetype');
+      font-weight: 500; font-style: normal;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #1a1a1a;
+      --white:  #ffffff;
+      --off:    #f4f2ee;
+      --orange: #e07c2a;
+      --muted:  #6b6b6b;
+      --border: #e2dfd9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── TYPOGRAPHY ───────────────────────────── */
+    h1, h2, h3, h4, h5, h6,
+    .nav__links,
+    .menu-nav__primary a,
+    .feature__eyebrow,
+    .festival__eyebrow,
+    .fringe__title,
+    .fringe__section-title,
+    .fringe__card h3,
+    .card h3,
+    .timeline__title,
+    .pull-quote blockquote,
+    .support__block h3,
+    .menu-support h3,
+    .footer__nav,
+    .page-hero h1 {
+      font-family: 'Barlow', sans-serif;
+    }
+
+    /* ─── NAV ──────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav__right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+      font-size: 0.83rem;
+    }
+
+    .nav__links a:hover { color: var(--orange); }
+
+    .nav__donate {
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .nav__donate:hover { color: var(--orange); }
+
+    .nav__hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .nav__hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--black);
+    }
+
+    /* ─── HERO ─────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 4.5rem 2rem 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      max-width: 360px;
+      margin: 0 auto 1.25rem;
+      line-height: 1.65;
+    }
+
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--orange);
+    }
+
+    .hero__cta::after { content: '→'; }
+    .hero__cta:hover { opacity: 0.75; }
+
+    /* ─── HERO MEDIA ────────────────────────────── */
+    .hero-media {
+      position: relative;
+      max-width: 960px;
+      margin: 2rem auto 0;
+      aspect-ratio: 16/7;
+      background: #b8afa5;
+      overflow: hidden;
+    }
+
+    .hero-media__bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #c8bdb0 0%, #8a7e72 100%);
+    }
+
+    .hero-media__play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .hero-media__play:hover { transform: translate(-50%, -50%) scale(1.1); }
+
+    .hero-media__play::after {
+      content: '';
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-left: 15px solid white;
+      margin-left: 3px;
+    }
+
+    /* ─── PROGRAMMES ────────────────────────────── */
+    .programmes {
+      padding: 4rem 2.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .programmes__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card { display: flex; flex-direction: column; }
+
+    .card__img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .card__img-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card__img-bg { transform: scale(1.04); }
+
+    .card__img-bg--1 { background: linear-gradient(135deg, #a0c0b0, #78988a); }
+    .card__img-bg--2 { background: linear-gradient(135deg, #c0b090, #988870); }
+    .card__img-bg--3 { background: linear-gradient(135deg, #aab8c4, #8898a8); }
+
+    .card h3 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 0.4rem;
+    }
+
+    .card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.77rem;
+      color: var(--orange);
+      margin-top: 0.25rem;
+    }
+
+    .card__link::after { content: '→'; }
+    .card__link:hover { opacity: 0.75; }
+
+    /* ─── FEATURES ──────────────────────────────── */
+    .features {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 2.5rem 4rem;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Second feature: text left, image right */
+    .feature.reverse .feature__img  { order: 2; }
+    .feature.reverse .feature__text { order: 1; padding-left: 0; padding-right: 2.5rem; }
+
+    .feature__img {
+      aspect-ratio: 1 / 0.82;
+      overflow: hidden;
+    }
+
+    .feature__img-bg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .feature__img-bg--1 { background: linear-gradient(135deg, #a0c0b0, #78988a); }
+    .feature__img-bg--2 { background: linear-gradient(135deg, #c0b090, #988870); }
+
+    .feature__text {
+      padding: 1.5rem 0 1.5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .feature__eyebrow {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .feature__text h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature__text p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+      max-width: 320px;
+    }
+
+    .feature__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      color: var(--orange);
+      align-self: flex-start;
+    }
+
+    .feature__link::after { content: '→'; }
+    .feature__link:hover { opacity: 0.75; }
+
+    /* ─── SUPPORT ───────────────────────────────── */
+    .support {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .support__block {
+      position: relative;
+      padding: 2.5rem 2.5rem 3rem;
+    }
+
+    .support__block--dark  { background: #1a1a1a; color: var(--white); }
+    .support__block--light { background: var(--off); }
+
+    .support__block h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .support__block p {
+      font-size: 0.78rem;
+      line-height: 1.65;
+      max-width: 310px;
+    }
+
+    .support__block--dark  p { color: #aaaaaa; }
+    .support__block--light p { color: var(--muted); }
+
+    /* Circle donate button — bottom right, half outside bottom edge */
+    .btn-donate {
+      position: absolute;
+      bottom: -55px;
+      right: 2rem;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: background 0.2s, transform 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-donate span { display: block; }
+    .btn-donate:hover { background: #c96d1e; transform: scale(1.04); }
+
+    .support-gap {
+      height: 55px;
+      background: var(--white);
+    }
+
+    /* ─── FOOTER ────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2.5rem 0;
+      display: grid;
+      grid-template-columns: 150px 1fr 1fr 1.5fr;
+      gap: 1.5rem;
+      font-size: 0.78rem;
+    }
+
+    .footer__logo {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .footer__logo svg { height: 52px; width: auto; }
+
+    .footer__social {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .footer__social a {
+      width: 22px;
+      height: 22px;
+      background: var(--black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 0.5rem;
+      font-weight: 900;
+      transition: background 0.2s;
+    }
+
+    .footer__social a:hover { background: var(--orange); }
+
+    .footer__nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer__nav a:hover { color: var(--orange); }
+
+    .footer__contact {
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .footer__address {
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      line-height: 1.55;
+    }
+
+    /* Bottom bar */
+    .footer__bottom {
+      border-top: 1px solid var(--border);
+      margin: 2rem 2.5rem 0;
+      padding: 0.85rem 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .footer__partners {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .partner-box {
+      height: 20px;
+      padding: 0 5px;
+      border: 1px solid #ccc;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      font-size: 0.55rem;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .footer__legal {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer__legal a:hover { color: var(--orange); }
+
+    /* ─── MENU OVERLAY ──────────────────────────── */
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+    }
+
+    .menu-overlay.open { display: block; }
+
+    /* Dim background (desktop only) */
+    .menu-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+    }
+
+    /* Panel */
+    .menu-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 380px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .menu-overlay.open .menu-panel {
+      transform: translateX(0);
+    }
+
+    /* Close button */
+    .menu-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 10;
+      color: var(--black);
+    }
+
+    .menu-close svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--black);
+      stroke-width: 2;
+    }
+
+    /* Primary nav links */
+    .menu-nav {
+      padding: 4rem 2.5rem 2rem;
+      flex: 1;
+    }
+
+    .menu-nav__primary {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .menu-nav__primary li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-nav__primary a {
+      display: block;
+      padding: 1rem 0;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--black);
+      transition: color 0.15s;
+    }
+
+    .menu-nav__primary a:hover { color: var(--orange); }
+
+    /* Secondary nav links */
+    .menu-nav__secondary {
+      list-style: none;
+    }
+
+    .menu-nav__secondary li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-nav__secondary a {
+      display: block;
+      padding: 0.75rem 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+
+    .menu-nav__secondary a:hover { color: var(--orange); }
+
+    /* Support block at bottom of menu */
+    .menu-support {
+      position: relative;
+      background: var(--off);
+      padding: 2rem 2.5rem 3rem;
+      margin-top: auto;
+    }
+
+    .menu-support h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .menu-support p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 280px;
+    }
+
+    .menu-support .btn-donate {
+      position: absolute;
+      bottom: -45px;
+      right: 2rem;
+      width: 90px;
+      height: 90px;
+      font-size: 0.78rem;
+    }
+
+    /* Mobile: fullscreen */
+    @media (max-width: 860px) {
+      .menu-backdrop { display: none; }
+
+      .menu-panel {
+        width: 100%;
+        left: 0;
+      }
+
+      .menu-nav { padding: 3.5rem 1.5rem 2rem; }
+
+      .menu-nav__primary a { font-size: 1.15rem; }
+
+      .menu-support {
+        padding: 2rem 1.5rem 3rem;
+      }
+
+      .menu-support .btn-donate {
+        width: 70px;
+        height: 70px;
+        font-size: 0.68rem;
+        bottom: -35px;
+        right: 1.5rem;
+      }
+    }
+    @media (max-width: 860px) {
+
+      /* Nav */
+      .nav {
+        padding: 0.75rem 1.25rem;
+      }
+      .nav__links { display: none; }
+      .nav__hamburger { display: flex; }
+
+      /* Hero: text first, then full-width image */
+      .hero {
+        padding: 2rem 1.25rem 1.5rem;
+        text-align: left;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .hero p { margin: 0 0 1rem; max-width: 100%; }
+      .hero__cta { font-size: 0.8rem; }
+
+      .hero-media {
+        margin: 0;
+        max-width: 100%;
+        aspect-ratio: 4/3;
+      }
+
+      /* Programmes: 1 column, image full-width */
+      .programmes {
+        padding: 2rem 1.25rem;
+        max-width: 100%;
+      }
+
+      .programmes__grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .card__img { aspect-ratio: 4/3; }
+
+      /* Features: image top full-width, text below */
+      .features {
+        padding: 0 0 2.5rem;
+        max-width: 100%;
+      }
+
+      .feature {
+        grid-template-columns: 1fr;
+        padding: 0 0 2rem;
+        border-top: none;
+      }
+
+      /* Both features: image always on top */
+      .feature .feature__img,
+      .feature.reverse .feature__img {
+        order: 1;
+        aspect-ratio: 4/3;
+      }
+
+      .feature .feature__text,
+      .feature.reverse .feature__text {
+        order: 2;
+        padding: 1.25rem 1.25rem 0;
+      }
+
+      /* Support: stack vertically */
+      .support { grid-template-columns: 1fr; }
+
+      .support__block {
+        padding: 2rem 1.25rem 2.5rem;
+      }
+
+      .btn-donate {
+        width: 60px;
+        height: 60px;
+        font-size: 0.65rem;
+        bottom: -30px;
+        right: 1.25rem;
+      }
+
+      .support-gap { height: 30px; }
+
+      /* Footer: single column stack */
+      footer {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.25rem 0;
+        gap: 1.75rem;
+      }
+
+      /* Mobile footer order: logo+social, address, contact, nav */
+      .footer__brand  { order: 1; }
+      .footer__address { order: 2; }
+      .footer__contact { order: 3; }
+      .footer__nav    { order: 4; }
+
+      .footer__bottom {
+        margin: 1.5rem 1.25rem 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .footer__legal {
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .footer__partners { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── MENU OVERLAY ─────────────────────────── -->
+  <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    <div class="menu-panel">
+      <button class="menu-close" id="menuClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="4" y1="4" x2="20" y2="20"/>
+          <line x1="20" y1="4" x2="4" y2="20"/>
+        </svg>
+      </button>
+
+      <nav class="menu-nav">
+        <ul class="menu-nav__primary">
+          <li><a href="the-challenge.html">The Challenge</a></li>
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="our-work.html">Our Work</a></li>
+          <li><a href="get-involved.html">Get Involved</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+        <ul class="menu-nav__secondary">
+          <li><a href="#">News &amp; Features</a></li>
+          <li><a href="#">Learning</a></li>
+          <li><a href="#">Previous Yayasan Mudra Swari Saraswati</a></li>
+          <li><a href="#">Artist Directory</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+          <li><a href="faq.html">FAQs</a></li>
+        </ul>
+      </nav>
+
+      <div class="menu-support">
+        <h3>Support Our Work</h3>
+        <p>Contribute to the Emerging Writers Programme. Support literacy initiatives and community access. Help sustain independent cultural platforms. Respond to specific donation appeals.</p>
+        <a href="#" class="btn-donate"><span>Donate</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── NAV ──────────────────────────────────── -->
+  <nav class="nav">
+    <a href="#">
+      <!-- Replace with: <img src="assets/logo.svg" alt="Yayasan Mudra Swari Saraswati" height="44"> -->
+      <svg height="44" viewBox="0 0 110 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="22" r="20" fill="#1a1a1a"/>
+        <text x="22" y="26" text-anchor="middle" fill="white" font-size="6.5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="bold">YMSS</text>
+        <text x="48" y="15" fill="#1a1a1a" font-size="5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="1">YAYASAN</text>
+        <text x="48" y="23" fill="#1a1a1a" font-size="5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="1">MUDRA SWARI</text>
+        <text x="48" y="31" fill="#1a1a1a" font-size="5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="1">SARASWATI</text>
+      </svg>
+    </a>
+
+    <div class="nav__right">
+      <ul class="nav__links">
+        <li><a href="the-challenge.html">The Challenge</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="our-work.html">Our Work</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+        <li><a href="donate.html" class="nav__donate">Donate</a></li>
+      </ul>
+      <div class="nav__hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ──────────────────────────────────── -->
+  <section class="hero">
+    <h1>Arts, Culture &amp; Community</h1>
+    <p>Yayasan Mudra Swari Saraswati is an independent non-profit foundation in Ubud focused on arts, culture, and community building.</p>
+    <a href="#" class="hero__cta">Explore our work</a>
+  </section>
+
+  <div class="hero-media">
+    <!-- Replace with: <img src="assets/hero.jpg" alt="Festival photo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"> -->
+    <div class="hero-media__bg"></div>
+    <div class="hero-media__play" role="button" aria-label="Play video"></div>
+  </div>
+
+  <!-- ─── PROGRAMMES ────────────────────────────── -->
+  <section class="programmes">
+    <div class="programmes__grid">
+
+      <div class="card">
+        <div class="card__img">
+          <!-- Replace with: <img src="assets/uwrf.jpg" alt="UWRF"> -->
+          <div class="card__img-bg card__img-bg--1"></div>
+        </div>
+        <h3>Ubud Writers &amp; Readers Festival (UWRF)</h3>
+        <a href="#" class="card__link">Learn more</a>
+      </div>
+
+      <div class="card">
+        <div class="card__img">
+          <!-- Replace with: <img src="assets/uff.jpg" alt="UFF"> -->
+          <div class="card__img-bg card__img-bg--2"></div>
+        </div>
+        <h3>Ubud Food Festival (UFF)</h3>
+        <a href="#" class="card__link">Learn more</a>
+      </div>
+
+      <div class="card">
+        <div class="card__img">
+          <!-- Replace with: <img src="assets/cultural.jpg" alt="Cultural Programmes"> -->
+          <div class="card__img-bg card__img-bg--3"></div>
+        </div>
+        <h3>Our Cultural Programmes</h3>
+        <a href="#" class="card__link">View all programmes</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── FEATURE SECTIONS ──────────────────────── -->
+  <div class="features">
+
+    <!-- Feature 1: Image left, text right -->
+    <div class="feature">
+      <div class="feature__img">
+        <!-- Replace with: <img src="assets/uwrf-feature.jpg" alt="UWRF"> -->
+        <div class="feature__img-bg feature__img-bg--1"></div>
+      </div>
+      <div class="feature__text">
+        <p class="feature__eyebrow">Current Feature</p>
+        <h2>Ubud Writers &amp; Readers Festival (UWRF)</h2>
+        <p>Yayasan Mudra Swari Saraswati is an independent non-profit foundation in Ubud focused on arts, culture, and community building.</p>
+        <a href="#" class="feature__link">Learn more</a>
+      </div>
+    </div>
+
+    <!-- Feature 2: Text left, image right -->
+    <div class="feature reverse">
+      <div class="feature__text">
+        <p class="feature__eyebrow">Current Feature</p>
+        <h2>Ubud Food Festival (UFF)</h2>
+        <p>Yayasan Mudra Swari Saraswati is an independent non-profit foundation in Ubud focused on arts, culture, and community building.</p>
+        <a href="#" class="feature__link">Learn more</a>
+      </div>
+      <div class="feature__img">
+        <!-- Replace with: <img src="assets/uff-feature.jpg" alt="UFF"> -->
+        <div class="feature__img-bg feature__img-bg--2"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── SUPPORT CTA ───────────────────────────── -->
+  <div class="support">
+    <div class="support__block support__block--dark">
+      <h3>Support Our Work</h3>
+      <p>Contribute to the Emerging Writers Programme. Support literacy initiatives and community access. Help sustain independent cultural platforms. Respond to specific donation appeals.</p>
+      <a href="#" class="btn-donate"><span>Donate</span></a>
+    </div>
+    <div class="support__block support__block--light">
+      <h3>Support Our Work</h3>
+      <p>Contribute to the Emerging Writers Programme. Support literacy initiatives and community access. Help sustain independent cultural platforms. Respond to specific donation appeals.</p>
+      <a href="#" class="btn-donate"><span>Donate</span></a>
+    </div>
+  </div>
+  <div class="support-gap"></div>
+
+  <!-- ─── FOOTER ────────────────────────────────── -->
+  <footer>
+
+    <div class="footer__brand">
+      <div class="footer__logo">
+        <!-- Replace with: <img src="assets/logo.svg" alt="YMSS" height="52"> -->
+        <svg height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="26" r="26" fill="#1a1a1a"/>
+          <text x="26" y="30" text-anchor="middle" fill="white" font-size="8" font-family="Helvetica Neue,Helvetica,Arial" font-weight="bold">YMSS</text>
+        </svg>
+      </div>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="X">x</a>
+      </div>
+    </div>
+
+    <nav class="footer__nav">
+      <ul>
+        <li><a href="#">The Challenge</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="our-work.html">Our Work</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__contact">
+      <span>+62 361 977 408</span>
+      <span>+62 81246838459</span>
+      <a href="/cdn-cgi/l/email-protection#caabaea7a3a48ab3abb3abb9aba4b9abb8abb9bdabbea3e4a5b8ad" style="color:var(--muted);"><span class="__cf_email__" data-cfemail="18797c75717658617961796b79766b796a796b6f796c7136776a7f">[email&#160;protected]</span></a>
+    </div>
+
+    <div class="footer__address">
+      <div>Taman Baca<br>Jl. Raya Sanggingan (next to Indus Restaurant) Ubud, Bali Indonesia 80571</div>
+      <div>Yayasan Mudra Swari Saraswati PO BOX 181 Ubud, Bali Indonesia 80571</div>
+    </div>
+
+  </footer>
+
+  <div class="footer__bottom">
+    <div class="footer__partners">
+      <span class="partner-box">UBUD WRITERS</span>
+      <span class="partner-box">UFF</span>
+      <span class="partner-box">✦</span>
+      <span class="partner-box">♻</span>
+      <span class="partner-box">BALI BERSIH</span>
+    </div>
+    <div class="footer__legal">
+      <span>©2026 Yayasan Mudra Swari Saraswati. All Rights Reserved</span>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+
+    <script>
+    (function() {
+      var overlay  = document.getElementById('menuOverlay');
+      var backdrop = document.getElementById('menuBackdrop');
+      var closeBtn = document.getElementById('menuClose');
+      var burger   = document.querySelector('.nav__hamburger');
+
+      function openMenu() {
+        overlay.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        setTimeout(function() { overlay.classList.add('open'); }, 10);
+      }
+
+      function closeMenu() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(function() {
+          if (!overlay.classList.contains('open')) {
+            overlay.style.display = 'none';
+          }
+        }, 350);
+      }
+
+      if (burger)   burger.addEventListener('click', function(e) { e.stopPropagation(); openMenu(); });
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      if (backdrop) backdrop.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+    })();
+  </script>
+</body>
+</html>

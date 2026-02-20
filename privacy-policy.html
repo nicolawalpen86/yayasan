@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Yayasan Mudra Swari Saraswati</title>
+  <style>
+    @font-face {
+      font-family: 'Barlow';
+      src: url('fonts/barlow/Barlow-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Barlow';
+      src: url('fonts/barlow/Barlow-SemiBold.ttf') format('truetype');
+      font-weight: 600; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Barlow';
+      src: url('fonts/barlow/Barlow-Bold.ttf') format('truetype');
+      font-weight: 700; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('fonts/inter/Inter-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('fonts/inter/Inter-Medium.ttf') format('truetype');
+      font-weight: 500; font-style: normal;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #1a1a1a;
+      --white:  #ffffff;
+      --off:    #f4f2ee;
+      --orange: #e07c2a;
+      --muted:  #6b6b6b;
+      --border: #e2dfd9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: 'Barlow', sans-serif; }
+
+    /* ─── NAV ──────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav__right { display: flex; align-items: center; gap: 2rem; }
+
+    .nav__links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none; font-size: 0.83rem;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .nav__links a:hover { color: var(--orange); }
+    .nav__donate { font-size: 0.83rem; font-weight: 600; font-family: 'Barlow', sans-serif; }
+    .nav__donate:hover { color: var(--orange); }
+
+    .nav__hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav__hamburger span { display: block; width: 22px; height: 2px; background: var(--black); }
+
+    /* ─── PAGE HERO ─────────────────────────────── */
+    .page-hero {
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.65rem;
+    }
+
+    .page-hero__date {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ─── POLICY CONTENT ────────────────────────── */
+    .policy {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 1rem 2.5rem 6rem;
+    }
+
+    .policy__section {
+      margin-bottom: 3rem;
+    }
+
+    .policy__section h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .policy__section p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 0.9rem;
+    }
+
+    .policy__section p:last-child { margin-bottom: 0; }
+
+    /* ─── FOOTER ────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2.5rem 0;
+      display: grid;
+      grid-template-columns: 150px 1fr 1fr 1.5fr;
+      gap: 1.5rem;
+      font-size: 0.78rem;
+    }
+
+    .footer__logo { display: flex; align-items: flex-start; margin-bottom: 1rem; }
+    .footer__logo svg { height: 52px; width: auto; }
+
+    .footer__social { display: flex; gap: 0.4rem; margin-top: 0.75rem; }
+
+    .footer__social a {
+      width: 22px; height: 22px;
+      background: var(--black); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: 0.5rem; font-weight: 900;
+      transition: background 0.2s;
+    }
+
+    .footer__social a:hover { background: var(--orange); }
+
+    .footer__nav ul {
+      list-style: none; display: flex; flex-direction: column; gap: 0.55rem;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .footer__nav a:hover { color: var(--orange); }
+    .footer__contact { color: var(--muted); display: flex; flex-direction: column; gap: 0.35rem; }
+    .footer__address { color: var(--muted); display: flex; flex-direction: column; gap: 0.85rem; line-height: 1.55; }
+
+    .footer__bottom {
+      border-top: 1px solid var(--border);
+      margin: 2rem 2.5rem 0;
+      padding: 0.85rem 0 1.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.7rem; color: var(--muted);
+    }
+
+    .footer__partners { display: flex; align-items: center; gap: 0.6rem; }
+
+    .partner-box {
+      height: 20px; padding: 0 5px;
+      border: 1px solid #ccc; border-radius: 2px;
+      display: flex; align-items: center;
+      font-size: 0.55rem; color: var(--muted); line-height: 1;
+    }
+
+    .footer__legal { display: flex; align-items: center; gap: 1.5rem; }
+    .footer__legal a:hover { color: var(--orange); }
+
+    /* ─── MENU OVERLAY ──────────────────────────── */
+    .menu-overlay { display: none; position: fixed; inset: 0; z-index: 500; }
+    .menu-overlay.open { display: block; }
+    .menu-overlay.open { display: block; }
+    .menu-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
+
+    .menu-panel {
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: 380px; background: var(--white);
+      display: flex; flex-direction: column; overflow-y: auto;
+      transform: translateX(100%); transition: transform 0.3s ease;
+    }
+
+    .menu-overlay.open .menu-panel { transform: translateX(0); }
+
+    .menu-close {
+      position: absolute; top: 1.25rem; right: 1.5rem;
+      background: none; border: none; cursor: pointer; padding: 4px; z-index: 10;
+    }
+
+    .menu-close svg { width: 20px; height: 20px; stroke: var(--black); stroke-width: 2; }
+
+    .menu-nav { padding: 4rem 2.5rem 2rem; flex: 1; }
+    .menu-nav__primary { list-style: none; margin-bottom: 2rem; }
+    .menu-nav__primary li { border-bottom: 1px solid var(--border); }
+    .menu-nav__primary a {
+      display: block; padding: 1rem 0; font-size: 1.25rem; font-weight: 500;
+      font-family: 'Barlow', sans-serif; transition: color 0.15s;
+    }
+    .menu-nav__primary a:hover { color: var(--orange); }
+    .menu-nav__secondary { list-style: none; }
+    .menu-nav__secondary li { border-bottom: 1px solid var(--border); }
+    .menu-nav__secondary a {
+      display: block; padding: 0.75rem 0; font-size: 0.85rem;
+      color: var(--muted); transition: color 0.15s;
+    }
+    .menu-nav__secondary a:hover { color: var(--orange); }
+
+    .menu-support { position: relative; background: var(--off); padding: 2rem 2.5rem 3rem; margin-top: auto; }
+    .menu-support h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.65rem; font-family: 'Barlow', sans-serif; }
+    .menu-support p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; max-width: 280px; }
+    .menu-support .btn-donate {
+      position: absolute; bottom: -45px; right: 2rem;
+      width: 90px; height: 90px; border-radius: 50%;
+      background: var(--orange); color: var(--white);
+      font-size: 0.78rem; font-weight: 700; font-family: 'Barlow', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .menu-support .btn-donate:hover { background: #c96d1e; }
+
+    /* ─── MOBILE ────────────────────────────────── */
+    @media (max-width: 860px) {
+      .nav { padding: 0.75rem 1.25rem; }
+      .nav__links { display: none; }
+
+      .page-hero { padding: 2.5rem 1.25rem 2rem; text-align: left; }
+      .page-hero h1 { font-size: 1.8rem; }
+
+      .policy { padding: 1rem 1.25rem 5rem; }
+      .policy__section { padding-left: 1rem; }
+
+      footer { grid-template-columns: 1fr; padding: 2rem 1.25rem 0; gap: 1.75rem; }
+      .footer__brand  { order: 1; }
+      .footer__address { order: 2; }
+      .footer__contact { order: 3; }
+      .footer__nav    { order: 4; }
+
+      .footer__bottom {
+        margin: 1.5rem 1.25rem 0;
+        flex-direction: column; align-items: flex-start;
+        gap: 0.75rem; padding-bottom: 1.5rem;
+      }
+
+      .footer__legal { flex-direction: column; gap: 0.4rem; }
+
+      .menu-backdrop { display: none; }
+      .menu-panel { width: 100%; left: 0; }
+      .menu-nav { padding: 3.5rem 1.5rem 2rem; }
+      .menu-nav__primary a { font-size: 1.15rem; }
+      .menu-support { padding: 2rem 1.5rem 3rem; }
+      .menu-support .btn-donate { width: 60px; height: 60px; font-size: 0.65rem; bottom: -30px; right: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── MENU OVERLAY ─────────────────────────── -->
+  <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    <div class="menu-panel">
+      <button class="menu-close" id="menuClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+      </button>
+      <nav class="menu-nav">
+        <ul class="menu-nav__primary">
+          <li><a href="the-challenge.html">The Challenge</a></li>
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="our-work.html">Our Work</a></li>
+          <li><a href="get-involved.html">Get Involved</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+        <ul class="menu-nav__secondary">
+          <li><a href="#">News &amp; Features</a></li>
+          <li><a href="#">Learning</a></li>
+          <li><a href="#">Previous Yayasan Mudra Swari Saraswati</a></li>
+          <li><a href="#">Artist Directory</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+          <li><a href="faq.html">FAQs</a></li>
+        </ul>
+      </nav>
+      <div class="menu-support">
+        <h3>Support Our Work</h3>
+        <p>Contribute to the Emerging Writers Programme. Support literacy initiatives and community access. Help sustain independent cultural platforms. Respond to specific donation appeals.</p>
+        <a href="donate.html" class="btn-donate">Donate</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── NAV ──────────────────────────────────── -->
+  <nav class="nav">
+    <a href="index.html">
+      <svg height="44" viewBox="0 0 110 44" fill="none">
+        <circle cx="22" cy="22" r="20" fill="#1a1a1a"/>
+        <text x="22" y="26" text-anchor="middle" fill="white" font-size="6.5" font-family="Barlow,sans-serif" font-weight="bold">YMSS</text>
+        <text x="48" y="15" fill="#1a1a1a" font-size="5" font-family="Barlow,sans-serif" font-weight="700" letter-spacing="1">YAYASAN</text>
+        <text x="48" y="23" fill="#1a1a1a" font-size="5" font-family="Barlow,sans-serif" font-weight="700" letter-spacing="1">MUDRA SWARI</text>
+        <text x="48" y="31" fill="#1a1a1a" font-size="5" font-family="Barlow,sans-serif" font-weight="700" letter-spacing="1">SARASWATI</text>
+      </svg>
+    </a>
+    <div class="nav__right">
+      <ul class="nav__links">
+        <li><a href="the-challenge.html">The Challenge</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="our-work.html">Our Work</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+        <li><a href="donate.html" class="nav__donate">Donate</a></li>
+      </ul>
+      <div class="nav__hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── PAGE HERO ─────────────────────────────── -->
+  <div class="page-hero">
+    <h1>Privacy Policy</h1>
+    <p class="page-hero__date">Last updated January 1, 2026</p>
+  </div>
+
+  <!-- ─── POLICY CONTENT ───────────────────────── -->
+  <div class="policy">
+
+    <div class="policy__section">
+      <h2>1.  Founded in the Aftermath</h2>
+      <p>Yayasan Mudra Swari Saraswati was founded in 2003/2004 by Janet DeNeefe and Ketut Suardana. Born as a recovery initiative following the Bali bombing, the foundation was conceived not merely as a response to tragedy, but as a commitment to hope.</p>
+      <p>In a time of deep uncertainty, we turned to the island's most enduring strength: its culture. We believed in community rebuilding through shared expression, using arts and dialogue as a powerful mechanism for healing.</p>
+      <p>What began as a local effort to restore morale has grown into a global platform, yet our core mission remains unchanged: arts as healing, and culture as the bridge that connects us all.</p>
+    </div>
+
+    <div class="policy__section">
+      <h2>2.  Founded in the Aftermath</h2>
+      <p>Yayasan Mudra Swari Saraswati was founded in 2003/2004 by Janet DeNeefe and Ketut Suardana. Born as a recovery initiative following the Bali bombing, the foundation was conceived not merely as a response to tragedy, but as a commitment to hope.</p>
+      <p>In a time of deep uncertainty, we turned to the island's most enduring strength: its culture. We believed in community rebuilding through shared expression, using arts and dialogue as a powerful mechanism for healing.</p>
+      <p>What began as a local effort to restore morale has grown into a global platform, yet our core mission remains unchanged: arts as healing, and culture as the bridge that connects us all.</p>
+    </div>
+
+    <div class="policy__section">
+      <h2>3.  Founded in the Aftermath</h2>
+      <p>Yayasan Mudra Swari Saraswati was founded in 2003/2004 by Janet DeNeefe and Ketut Suardana. Born as a recovery initiative following the Bali bombing, the foundation was conceived not merely as a response to tragedy, but as a commitment to hope.</p>
+      <p>In a time of deep uncertainty, we turned to the island's most enduring strength: its culture. We believed in community rebuilding through shared expression, using arts and dialogue as a powerful mechanism for healing.</p>
+      <p>What began as a local effort to restore morale has grown into a global platform, yet our core mission remains unchanged: arts as healing, and culture as the bridge that connects us all.</p>
+    </div>
+
+    <div class="policy__section">
+      <h2>4.  Founded in the Aftermath</h2>
+      <p>Yayasan Mudra Swari Saraswati was founded in 2003/2004 by Janet DeNeefe and Ketut Suardana. Born as a recovery initiative following the Bali bombing, the foundation was conceived not merely as a response to tragedy, but as a commitment to hope.</p>
+      <p>In a time of deep uncertainty, we turned to the island's most enduring strength: its culture. We believed in community rebuilding through shared expression, using arts and dialogue as a powerful mechanism for healing.</p>
+      <p>What began as a local effort to restore morale has grown into a global platform, yet our core mission remains unchanged: arts as healing, and culture as the bridge that connects us all.</p>
+    </div>
+
+  </div>
+
+  <!-- ─── FOOTER ────────────────────────────────── -->
+  <footer>
+    <div class="footer__brand">
+      <div class="footer__logo">
+        <svg height="52" viewBox="0 0 52 52" fill="none">
+          <circle cx="26" cy="26" r="26" fill="#1a1a1a"/>
+          <text x="26" y="30" text-anchor="middle" fill="white" font-size="8" font-family="Barlow,sans-serif" font-weight="bold">YMSS</text>
+        </svg>
+      </div>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="X">x</a>
+      </div>
+    </div>
+
+    <nav class="footer__nav">
+      <ul>
+        <li><a href="the-challenge.html">The Challenge</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="our-work.html">Our Work</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__contact">
+      <span>+62 361 977 408</span>
+      <span>+62 81246838459</span>
+      <a href="/cdn-cgi/l/email-protection#4021242d292e003921392133212e3321322133372134296e2f3227" style="color:var(--muted);"><span class="__cf_email__" data-cfemail="8eefeae3e7e0cef7eff7effdefe0fdeffceffdf9effae7a0e1fce9">[email&#160;protected]</span></a>
+    </div>
+
+    <div class="footer__address">
+      <div>Taman Baca<br>Jl. Raya Sanggingan (next to Indus Restaurant) Ubud, Bali Indonesia 80571</div>
+      <div>Yayasan Mudra Swari Saraswati PO BOX 181 Ubud, Bali Indonesia 80571</div>
+    </div>
+  </footer>
+
+  <div class="footer__bottom">
+    <div class="footer__partners">
+      <span class="partner-box">UBUD WRITERS</span>
+      <span class="partner-box">UFF</span>
+      <span class="partner-box">✦</span>
+      <span class="partner-box">♻</span>
+      <span class="partner-box">BALI BERSIH</span>
+    </div>
+    <div class="footer__legal">
+      <span>©2026 Yayasan Mudra Swari Saraswati. All Rights Reserved</span>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>  <script>
+    (function() {
+      var overlay  = document.getElementById('menuOverlay');
+      var backdrop = document.getElementById('menuBackdrop');
+      var closeBtn = document.getElementById('menuClose');
+      var burger   = document.querySelector('.nav__hamburger');
+
+      function openMenu() {
+        overlay.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        setTimeout(function() { overlay.classList.add('open'); }, 10);
+      }
+
+      function closeMenu() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(function() {
+          if (!overlay.classList.contains('open')) {
+            overlay.style.display = 'none';
+          }
+        }, 350);
+      }
+
+      if (burger)   burger.addEventListener('click', function(e) { e.stopPropagation(); openMenu(); });
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      if (backdrop) backdrop.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+    })();
+  </script>
+</body>
+</html>

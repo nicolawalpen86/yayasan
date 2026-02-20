@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Challenge – Yayasan Mudra Swari Saraswati</title>
+  <style>
+    @font-face {
+      font-family: 'Barlow';
+      src: url('fonts/barlow/Barlow-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Barlow';
+      src: url('fonts/barlow/Barlow-SemiBold.ttf') format('truetype');
+      font-weight: 600; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Barlow';
+      src: url('fonts/barlow/Barlow-Bold.ttf') format('truetype');
+      font-weight: 700; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('fonts/inter/Inter-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('fonts/inter/Inter-Medium.ttf') format('truetype');
+      font-weight: 500; font-style: normal;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #1a1a1a;
+      --white:  #ffffff;
+      --off:    #f4f2ee;
+      --orange: #e07c2a;
+      --muted:  #6b6b6b;
+      --border: #e2dfd9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── TYPOGRAPHY ───────────────────────────── */
+    h1, h2, h3, h4, h5, h6,
+    .nav__links,
+    .menu-nav__primary a,
+    .feature__eyebrow,
+    .festival__eyebrow,
+    .fringe__title,
+    .fringe__section-title,
+    .fringe__card h3,
+    .card h3,
+    .timeline__title,
+    .pull-quote blockquote,
+    .support__block h3,
+    .menu-support h3,
+    .footer__nav,
+    .page-hero h1 {
+      font-family: 'Barlow', sans-serif;
+    }
+
+    /* ─── NAV ──────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav__right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+      font-size: 0.83rem;
+    }
+
+    .nav__links a:hover { color: var(--orange); }
+    .nav__links a.active { font-weight: 600; }
+
+    .nav__donate { font-size: 0.83rem; font-weight: 600; }
+    .nav__donate:hover { color: var(--orange); }
+
+    .nav__hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .nav__hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--black);
+    }
+
+    /* ─── PAGE HERO ─────────────────────────────── */
+    .page-hero {
+      text-align: center;
+      padding: 4rem 2rem 2.5rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .page-hero p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ─── HERO IMAGE ────────────────────────────── */
+    .hero-img {
+      max-width: 960px;
+      margin: 0 auto 0;
+      aspect-ratio: 16/7;
+      background: linear-gradient(135deg, #b0b8c4 0%, #8090a0 100%);
+      overflow: hidden;
+    }
+
+    /* Replace with: <img src="assets/challenge-hero.jpg"> */
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ─── CONTENT SECTIONS ──────────────────────── */
+    .content {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .content-section {
+      margin-bottom: 3rem;
+    }
+
+    .content-section h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .content-section p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 0.85rem;
+    }
+
+    .content-section p:last-child { margin-bottom: 0; }
+
+    /* ─── PULL QUOTE ────────────────────────────── */
+    .pull-quote {
+      text-align: center;
+      padding: 4rem 2rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .pull-quote blockquote {
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      quotes: none;
+    }
+
+    /* ─── SUPPORT ───────────────────────────────── */
+    .support {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .support__block {
+      position: relative;
+      padding: 2.5rem 2.5rem 3rem;
+    }
+
+    .support__block--dark  { background: #1a1a1a; color: var(--white); }
+    .support__block--light { background: var(--off); }
+
+    .support__block h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .support__block p {
+      font-size: 0.78rem;
+      line-height: 1.65;
+      max-width: 310px;
+    }
+
+    .support__block--dark  p { color: #aaaaaa; }
+    .support__block--light p { color: var(--muted); }
+
+    .btn-donate {
+      position: absolute;
+      bottom: -55px;
+      right: 2rem;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-donate:hover { background: #c96d1e; transform: scale(1.04); }
+
+    .support-gap {
+      height: 55px;
+      background: var(--white);
+    }
+
+    /* ─── FOOTER ────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2.5rem 0;
+      display: grid;
+      grid-template-columns: 150px 1fr 1fr 1.5fr;
+      gap: 1.5rem;
+      font-size: 0.78rem;
+    }
+
+    .footer__logo {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .footer__logo svg { height: 52px; width: auto; }
+
+    .footer__social {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .footer__social a {
+      width: 22px;
+      height: 22px;
+      background: var(--black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 0.5rem;
+      font-weight: 900;
+      transition: background 0.2s;
+    }
+
+    .footer__social a:hover { background: var(--orange); }
+
+    .footer__nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer__nav a:hover { color: var(--orange); }
+
+    .footer__contact {
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .footer__address {
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .footer__bottom {
+      border-top: 1px solid var(--border);
+      margin: 2rem 2.5rem 0;
+      padding: 0.85rem 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .footer__partners {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .partner-box {
+      height: 20px;
+      padding: 0 5px;
+      border: 1px solid #ccc;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      font-size: 0.55rem;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .footer__legal {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer__legal a:hover { color: var(--orange); }
+
+    /* ─── MENU OVERLAY ──────────────────────────── */
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+    }
+
+    .menu-overlay.open { display: block; }
+
+    .menu-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+    }
+
+    .menu-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 380px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .menu-overlay.open .menu-panel { transform: translateX(0); }
+
+    .menu-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 10;
+    }
+
+    .menu-close svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--black);
+      stroke-width: 2;
+    }
+
+    .menu-nav { padding: 4rem 2.5rem 2rem; flex: 1; }
+
+    .menu-nav__primary { list-style: none; margin-bottom: 2rem; }
+
+    .menu-nav__primary li { border-bottom: 1px solid var(--border); }
+
+    .menu-nav__primary a {
+      display: block;
+      padding: 1rem 0;
+      font-size: 1.25rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .menu-nav__primary a:hover { color: var(--orange); }
+
+    .menu-nav__secondary { list-style: none; }
+
+    .menu-nav__secondary li { border-bottom: 1px solid var(--border); }
+
+    .menu-nav__secondary a {
+      display: block;
+      padding: 0.75rem 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+
+    .menu-nav__secondary a:hover { color: var(--orange); }
+
+    .menu-support {
+      position: relative;
+      background: var(--off);
+      padding: 2rem 2.5rem 3rem;
+      margin-top: auto;
+    }
+
+    .menu-support h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.65rem; }
+
+    .menu-support p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; max-width: 280px; }
+
+    .menu-support .btn-donate {
+      width: 90px;
+      height: 90px;
+      font-size: 0.78rem;
+      bottom: -45px;
+      right: 2rem;
+    }
+
+    /* ─── MOBILE ────────────────────────────────── */
+    @media (max-width: 860px) {
+      .nav { padding: 0.75rem 1.25rem; }
+      .nav__links { display: none; }
+
+      .page-hero {
+        padding: 2.5rem 1.25rem 1.5rem;
+        text-align: left;
+      }
+
+      .page-hero h1 { font-size: 1.8rem; }
+
+      .hero-img {
+        max-width: 100%;
+        aspect-ratio: 4/3;
+      }
+
+      .content { padding: 2.5rem 1.25rem; }
+
+      .pull-quote { padding: 2.5rem 1.25rem; }
+
+      .pull-quote blockquote { font-size: 1.4rem; }
+
+      .support { grid-template-columns: 1fr; }
+
+      .support__block { padding: 2rem 1.25rem 2.5rem; }
+
+      .btn-donate {
+        width: 60px;
+        height: 60px;
+        font-size: 0.65rem;
+        bottom: -30px;
+        right: 1.25rem;
+      }
+
+      .support-gap { height: 30px; }
+
+      footer {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.25rem 0;
+        gap: 1.75rem;
+      }
+
+      .footer__brand  { order: 1; }
+      .footer__address { order: 2; }
+      .footer__contact { order: 3; }
+      .footer__nav    { order: 4; }
+
+      .footer__bottom {
+        margin: 1.5rem 1.25rem 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .footer__legal { flex-direction: column; gap: 0.4rem; }
+
+      /* Mobile menu fullscreen */
+      .menu-backdrop { display: none; }
+      .menu-panel { width: 100%; left: 0; }
+      .menu-nav { padding: 3.5rem 1.5rem 2rem; }
+      .menu-nav__primary a { font-size: 1.15rem; }
+      .menu-support { padding: 2rem 1.5rem 3rem; }
+      .menu-support .btn-donate {
+        width: 60px; height: 60px;
+        font-size: 0.65rem;
+        bottom: -30px; right: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── MENU OVERLAY ─────────────────────────── -->
+  <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    <div class="menu-panel">
+      <button class="menu-close" id="menuClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+      </button>
+      <nav class="menu-nav">
+        <ul class="menu-nav__primary">
+          <li><a href="the-challenge.html">The Challenge</a></li>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="our-work.html">Our Work</a></li>
+          <li><a href="get-involved.html">Get Involved</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+        <ul class="menu-nav__secondary">
+          <li><a href="#">News &amp; Features</a></li>
+          <li><a href="#">Learning</a></li>
+          <li><a href="#">Previous Yayasan Mudra Swari Saraswati</a></li>
+          <li><a href="#">Artist Directory</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+          <li><a href="faq.html">FAQs</a></li>
+        </ul>
+      </nav>
+      <div class="menu-support">
+        <h3>Support Our Work</h3>
+        <p>Contribute to the Emerging Writers Programme. Support literacy initiatives and community access. Help sustain independent cultural platforms. Respond to specific donation appeals.</p>
+        <a href="#" class="btn-donate">Donate</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── NAV ──────────────────────────────────── -->
+  <nav class="nav">
+    <a href="index.html">
+      <svg height="44" viewBox="0 0 110 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="22" r="20" fill="#1a1a1a"/>
+        <text x="22" y="26" text-anchor="middle" fill="white" font-size="6.5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="bold">YMSS</text>
+        <text x="48" y="15" fill="#1a1a1a" font-size="5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="1">YAYASAN</text>
+        <text x="48" y="23" fill="#1a1a1a" font-size="5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="1">MUDRA SWARI</text>
+        <text x="48" y="31" fill="#1a1a1a" font-size="5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="1">SARASWATI</text>
+      </svg>
+    </a>
+    <div class="nav__right">
+      <ul class="nav__links">
+        <li><a href="the-challenge.html" class="active">The Challenge</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="our-work.html">Our Work</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+        <li><a href="donate.html" class="nav__donate">Donate</a></li>
+      </ul>
+      <div class="nav__hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── PAGE HERO ─────────────────────────────── -->
+  <div class="page-hero">
+    <h1>The Challenge</h1>
+    <p>Preserving culture. Rebuilding community. Expanding Indonesian voices</p>
+  </div>
+
+  <!-- Hero image full-width -->
+  <div class="hero-img">
+    <!-- Replace with: <img src="assets/challenge-hero.jpg" alt="The Challenge"> -->
+  </div>
+
+  <!-- ─── CONTENT ───────────────────────────────── -->
+  <div class="content">
+
+    <div class="content-section">
+      <h2>Cultural Loss &amp; Limited Global Platforms</h2>
+      <p>In a rapidly globalizing world, cultural erosion threatens the rich, diverse heritage of the Indonesian archipelago. Traditions that have sustained communities for centuries are at risk of fading into silence.</p>
+      <p>Despite this wealth of creativity, there remains a critical lack of international platforms for Indonesian writers, artists, thinkers, and culinary creatives. Their stories—vital, vibrant, and essential—often struggle to find their way to the global stage, leaving a gap in the world's understanding of this region.</p>
+      <p>We exist to bridge this divide, amplifying local narratives to global audiences.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Healing Through Culture</h2>
+      <p>The foundation was born from a moment of crisis. Following the Bali bombings, Ubud needed a way to heal—not just physically, but spiritually and communally.</p>
+      <p>We turned to what we knew best: arts and culture.</p>
+      <p>By creating spaces for shared expression, we discovered that festivals are more than celebrations; they are powerful mechanisms for resilience. They rebuild trust, reignite hope, and knit the community back together through the universal language of creativity.</p>
+    </div>
+
+    <div class="content-section">
+      <h2>Building Cross-Cultural Dialogue</h2>
+      <p>Indonesia cannot exist in isolation. We believe in the urgent need for robust dialogue between the archipelago and the wider world. By celebrating local writers, artists, chefs, and thinkers, we create inclusive platforms that foster genuine cultural exchange and transformative collaboration.</p>
+    </div>
+
+  </div>
+
+  <!-- ─── PULL QUOTE ────────────────────────────── -->
+  <div class="pull-quote">
+    <blockquote>"Culture is connection.<br>Dialogue is transformation."</blockquote>
+  </div>
+
+  <!-- ─── CONTENT CONTINUED ─────────────────────── -->
+  <div class="content" style="padding-top: 0;">
+    <div class="content-section">
+      <h2>Literacy Gaps &amp; Unequal Access</h2>
+      <p>Across the vast expanse of Indonesia, literacy remains a critical challenge. Disparities in educational resources mean that millions of young voices in rural communities lack access to the books, arts programming, and mentorship they deserve.</p>
+      <p>This inequality silences potential. Without access to diverse stories and creative tools, the next generation of Indonesian thinkers and leaders faces a barrier that is difficult to climb alone.</p>
+    </div>
+  </div>
+
+  <!-- ─── SUPPORT CTA ───────────────────────────── -->
+  <div class="support">
+    <div class="support__block support__block--dark">
+      <h3>Support Our Work</h3>
+      <p>Contribute to the Emerging Writers Programme. Support literacy initiatives and community access. Help sustain independent cultural platforms. Respond to specific donation appeals.</p>
+      <a href="#" class="btn-donate">Donate</a>
+    </div>
+    <div class="support__block support__block--light">
+      <h3>Support Our Work</h3>
+      <p>Contribute to the Emerging Writers Programme. Support literacy initiatives and community access. Help sustain independent cultural platforms. Respond to specific donation appeals.</p>
+      <a href="#" class="btn-donate">Donate</a>
+    </div>
+  </div>
+  <div class="support-gap"></div>
+
+  <!-- ─── FOOTER ────────────────────────────────── -->
+  <footer>
+    <div class="footer__brand">
+      <div class="footer__logo">
+        <svg height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="26" r="26" fill="#1a1a1a"/>
+          <text x="26" y="30" text-anchor="middle" fill="white" font-size="8" font-family="Helvetica Neue,Helvetica,Arial" font-weight="bold">YMSS</text>
+        </svg>
+      </div>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="X">x</a>
+      </div>
+    </div>
+
+    <nav class="footer__nav">
+      <ul>
+        <li><a href="the-challenge.html">The Challenge</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="our-work.html">Our Work</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+        <li><a href="donate.html">Donate</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__contact">
+      <span>+62 361 977 408</span>
+      <span>+62 81246838459</span>
+      <a href="/cdn-cgi/l/email-protection#3150555c585f714850485042505f4250435042465045581f5e4356" style="color:var(--muted);"><span class="__cf_email__" data-cfemail="b5d4d1d8dcdbf5ccd4ccd4c6d4dbc6d4c7d4c6c2d4c1dc9bdac7d2">[email&#160;protected]</span></a>
+    </div>
+
+    <div class="footer__address">
+      <div>Taman Baca<br>Jl. Raya Sanggingan (next to Indus Restaurant) Ubud, Bali Indonesia 80571</div>
+      <div>Yayasan Mudra Swari Saraswati PO BOX 181 Ubud, Bali Indonesia 80571</div>
+    </div>
+  </footer>
+
+  <div class="footer__bottom">
+    <div class="footer__partners">
+      <span class="partner-box">UBUD WRITERS</span>
+      <span class="partner-box">UFF</span>
+      <span class="partner-box">✦</span>
+      <span class="partner-box">♻</span>
+      <span class="partner-box">BALI BERSIH</span>
+    </div>
+    <div class="footer__legal">
+      <span>©2026 Yayasan Mudra Swari Saraswati. All Rights Reserved</span>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+
+    <script>
+    (function() {
+      var overlay  = document.getElementById('menuOverlay');
+      var backdrop = document.getElementById('menuBackdrop');
+      var closeBtn = document.getElementById('menuClose');
+      var burger   = document.querySelector('.nav__hamburger');
+
+      function openMenu() {
+        overlay.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        setTimeout(function() { overlay.classList.add('open'); }, 10);
+      }
+
+      function closeMenu() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(function() {
+          if (!overlay.classList.contains('open')) {
+            overlay.style.display = 'none';
+          }
+        }, 350);
+      }
+
+      if (burger)   burger.addEventListener('click', function(e) { e.stopPropagation(); openMenu(); });
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      if (backdrop) backdrop.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
+    })();
+  </script>
+</body>
+</html>
